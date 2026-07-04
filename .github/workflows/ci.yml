@@ -7,37 +7,46 @@ on:
     branches: [ main ]
 
 jobs:
-  matrix-pip:
-    name: Train and Save the model
-    runs-on: ubuntu-latest
-    strategy:
+  matrix-pip: # matrix-pip is the name of the job, it is used to train the model with different python versions
+    name: Train and Save the model  # name of the job is used to identify the job in the workflow
+    runs-on: ubuntu-latest # runs-on is the runner that will be used to run the job
+    strategy: # strategy is the strategy that will be used to run the job
       matrix:
-        python: [3.11, 3.12]
+        python: [3.11, 3.12] # python is the python version that will be used to train the model
     
-    steps:
-      - name: Checkout
-        uses: actions/checkout@v4
+    steps: # steps is the steps that will be used to run the job
+      - name: Checkout # name of the step is used to identify the step in the job
+        uses: actions/checkout@v4 # uses is the action that will be used to run the step, it is the action that will be used to checkout the repository, it is a built-in action that is provided by GitHub
+        # you can find all such actions in the GitHub Actions Marketplace
       
       - name: Setup python 
-        uses: actions/setup-python@v4
+        uses: actions/setup-python@v4 # uses is the action that will be used to run the step, it is the action that will be used to setup the python environment, it is a built-in action that is provided by GitHub
         with:
-           python-version: ${{ matrix.python }}
+           python-version: ${{ matrix.python }} # python-version is the python version that will be used to train the model
       
       - name: Upgrade pip
-        run: python -m pip install --upgrade pip setuptools wheel
+        run: python -m pip install --upgrade pip setuptools wheel # run is the command that will be used to run the step, it is the command that will be used to upgrade the pip, it is a built-in command that is provided by Python
 
       - name: Install project dependencies
-        run: python -m pip install -r requirements.txt
+        run: python -m pip install -r requirements.txt # run is the command that will be used to run the step, it is the command that will be used to install the project dependencies, it is a built-in command that is provided by Python
 
       - name: Train the model
         run: |
-           python train.py
-           ls -la artifacts
+           python train.py 
+           ls -la artifacts 
       
       - name: Upload artifacts
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v4 # uses is the action that will be used to run the step, it is the action that will be used to upload the artifacts, it is a built-in action that is provided by GitHub
         with:
-          name: ml-artifacts-${{ matrix.python }}-${{ github.run_id }}
+          name: ml-artifacts-${{ matrix.python }}-${{ github.run_id }} # name is the name of the artifact, it is the name of the artifact that will be uploaded, it is a built-in variable that is provided by GitHub
           path: artifacts
+          # path is the path of the artifact, it is the path of the artifact that will be uploaded, it is a built-in variable that is provided by GitHub
 
+
+      # - name: Train the model
+      #   run: |
+      #      python train.py # run is the command that will be used to run the step, it is the command that will be used to train the model, it is a built-in command that is provided by Python
+      #      ls -la artifacts # run is the command that will be used to run the step, it is the command that will be used to list the artifacts, it is a built-in command that is provided by Linux
+
+# This workflow is used to train the model with different python versions and save the model as an artifact
 
